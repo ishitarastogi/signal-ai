@@ -5,6 +5,7 @@ from signal_ai.database.repositories import save_content_item
 from signal_ai.ingestion.cleaning import clean_content_item
 from signal_ai.ingestion.dedupe import deduplicate_items
 from signal_ai.ingestion.rss import fetch_rss_feed, load_sources
+from signal_ai.processing.service import process_recent_items
 
 
 def run_ingestion():
@@ -36,6 +37,19 @@ def run_ingestion():
         save_content_item(item)
 
     print("Ingestion complete.")
+
+
+def run_llm_processing(hours: int = 24, limit: int | None = None):
+    result = process_recent_items(hours=hours, limit=limit)
+
+    print(f"Recent unprocessed items: {result.total_items}")
+    print(f"Processed: {result.processed_count}")
+    print(f"Failed: {result.failed_count}")
+
+    for error in result.errors:
+        print(error)
+
+    return result
 
 
 if __name__ == "__main__":

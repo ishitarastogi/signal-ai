@@ -9,9 +9,18 @@ from signal_ai.models import ContentAnalysis, ContentItem
 
 load_dotenv()
 
-PROMPT_PATH = Path(__file__).parent / "prompts" / "Summarize.md"
+PROMPT_PATH = Path(__file__).parent / "prompts" / "summarize.md"
 
-client = OpenAI()
+client: OpenAI | None = None
+
+
+def get_client() -> OpenAI:
+    global client
+
+    if client is None:
+        client = OpenAI()
+
+    return client
 
 
 def load_prompt() -> str:
@@ -29,7 +38,7 @@ def analyze_content(item: ContentItem) -> ContentAnalysis:
         item.description or "",
     )
 
-    response = client.responses.parse(
+    response = get_client().responses.parse(
         model="gpt-4o-mini",
         input=prompt,
         text_format=ContentAnalysis,

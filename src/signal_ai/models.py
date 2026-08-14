@@ -4,6 +4,7 @@ from pydantic import BaseModel
 
 
 class ContentItem(BaseModel):
+    id: int | None = None
     title: str
     url: str
     source: str
