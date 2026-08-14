@@ -79,6 +79,8 @@ signal-ai/
 ├── pyproject.toml
 └── uv.lock
 
+```
+
 config/
 
 Contains configuration that is separate from the application code, such as the user's interests, preferred job roles, locations, and the RSS sources the system should monitor.
@@ -110,4 +112,31 @@ Responsible for creating the final daily digest and sending it by email. The ran
 database/
 
 Handles PostgreSQL connections and data access. It stores collected content, processed results, user information, and digest data.
+
+## Tools & Libraries Used
+
+Python
+
+Core programming language used to build the ingestion pipeline, data processing, LLM integration, ranking logic, and email workflow.
+
+uv
+
+Used for Python project initialization, dependency management, virtual environments, and reproducible package versions.
+
+Pydantic
+
+Used to define structured data models and validate data throughout the application. Since data comes from different external sources and later from LLMs, Pydantic ensures that the data follows a predictable schema before it moves to the next stage of the pipeline.
+
+For example, all ingested content will follow a common ContentItem structure:
+
 ```
+class ContentItem(BaseModel):
+title: str
+url: str
+source: str
+content_type: str
+description: str | None = None
+published_at: datetime | None = None
+```
+
+Pydantic will also be used later to validate structured LLM outputs.

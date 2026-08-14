@@ -7,7 +7,11 @@ authors = [
     { name = "ishitarastogi", email = "ishita3099@gmail.com" }
 ]
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "feedparser>=6.0.14",
+    "pydantic>=2.13.4",
+    "pyyaml>=6.0.3",
+]
 
 [project.scripts]
 signal-ai = "signal_ai.cli:main"

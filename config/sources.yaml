@@ -1,0 +1,15 @@
+rss_feeds:
+  - name: Hugging Face
+    url: https://huggingface.co/blog/feed.xml
+
+  - name: Towards Data Science
+    url: https://towardsdatascience.com/feed
+
+  - name: Machine Learning Mastery
+    url: https://machinelearningmastery.com/feed/
+
+  - name: Towards AI
+    url: https://pub.towardsai.net/feed
+
+  - name: MarkTechPost
+    url: https://www.marktechpost.com/feed/
