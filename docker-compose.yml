@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: signal-ai-postgres
+    environment:
+      POSTGRES_DB: signal_ai
+      POSTGRES_USER: signal_ai
+      POSTGRES_PASSWORD: signal_ai
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
