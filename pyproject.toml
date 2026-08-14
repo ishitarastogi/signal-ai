@@ -1,7 +1,7 @@
 [project]
 name = "signal-ai"
 version = "0.1.0"
-description = "Add your description here"
+description = "Personalized daily GenAI intelligence digest"
 readme = "README.md"
 authors = [
     { name = "ishitarastogi", email = "ishita3099@gmail.com" }
@@ -10,7 +10,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.scripts]
-signal-ai = "signal_ai:main"
+signal-ai = "signal_ai.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.12.2,<0.13.0"]

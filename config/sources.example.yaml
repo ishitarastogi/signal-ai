@@ -1,0 +1,22 @@
+rss:
+  enabled: true
+  feeds: []
+
+youtube:
+  enabled: false
+  channels: []
+
+github:
+  enabled: false
+  searches: []
+
+jobs:
+  greenhouse:
+    enabled: false
+    companies: []
+  lever:
+    enabled: false
+    companies: []
+  ashby:
+    enabled: false
+    companies: []
